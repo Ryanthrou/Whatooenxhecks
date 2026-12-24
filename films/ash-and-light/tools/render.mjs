@@ -91,6 +91,7 @@ if (sheet) {
   const out = path.resolve(ROOT, 'review/contact-sheet.jpg');
   await page.evaluate(() => window.buildSheet && window.buildSheet());
   await page.screenshot({ path: out, type: 'jpeg', quality: 94 });
+  if (errors.length) console.error('PAGE ERRORS:\n' + errors.join('\n'));
   console.log(out);
 } else {
   fs.mkdirSync(outDir, { recursive: true });

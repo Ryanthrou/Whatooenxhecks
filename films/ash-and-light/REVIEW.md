@@ -1,49 +1,43 @@
-# Review — contact sheet, round 1 (rebuilt)
+# Review — iteration 2
 
-Sheet: `review/contact-sheet.jpg` — 3 scenes × 4 frames.
+## What was checked
 
-## What changed from the lost first attempt
+- **Mute test.** Each of the seven beats reads without sound: match, face, city,
+  core, clock, shadows, date.
+- **Poster test.** Every frame on the contact sheet is a composed still. The
+  weakest is 5.85 (deliberate black) and 8.62 (see below).
+- **Text.** `tools/check-text.mjs`: 15 frames, 30 boxes, 0 overflow, 0 overlaps,
+  minimum height 44.0 px (4.1% of frame).
+- **Circle.** The centre of frame is the circle in all seven acts: ember
+  (x 960, y 632), lens/core (960, 540), clock (960, 540). The Act 1 ember sits
+  slightly below centre because it is held in front of the face; everything else
+  is exact.
 
-The first version of this film existed only as a transcript. Three of its problems are
-fixed here:
+## What is working
 
-1. **Oppenheimer was not recognisable.** The first build tried a sculpted 3D head, then a
-   hand-painted vector portrait. Neither read. Scene 1 now renders the supplied photograph
-   as a halftone plate — the likeness is the photograph.
-2. **The bomb was an anonymous drum.** Scene 2 is now drawn from the supplied photograph:
-   the bulbous egg casing, the box tail shroud and the A-frame cradle, revolved as a
-   wireframe and cut away to the implosion assembly.
-3. **The town was "low-poly slop".** Scene 3 is a 2.5D axonometric miniature with painted
-   surfaces — tile courses on every roof slope, plaster and timber facades, shoji-style
-   window grids, cast shadows, river with ripples, poles and catenary wires, a pagoda and a
-   torii.
+The match cut from the face into the fire is the film. The dot field does not
+change cadence across the cut, so it reads as one surface being pushed through.
+Act 3's lens ripple and the 11:01 rack focus both do what they were designed to
+do, and the 11:01 → 11:02 cut is the quietest, worst moment in the film, which
+is right.
 
-Also fixed from the earlier notes: the model had 16 lenses while the card claimed 32 — the
-card now matches the assembly; and the `×24 TIME-LAPSE` pill is gone, replaced by a small
-time code in the corner.
+## What is not good enough yet
 
-## Verified
+1. **8.62, the wave.** Debris is flying but the street does not visibly break:
+   tiles peel off nothing, the screens do not burst. It needs the near roof and
+   the doorway to fail, not a scatter of rectangles.
+2. **Act 5's middle distance.** The town behind the tram is a green band with
+   roof shapes. At 7.4 it is soft enough to pass; at 6.3 it is not.
+3. **The wall.** Plaster and boards read, but the doorway is flat. It needs a
+   step, a worn sill and something inside.
+4. **The torii.** It is small and cropped at the left edge. It should be
+   legible as one-legged, which is the whole point of including it.
+5. **Act 2 at 2.95.** The city reads as a grid, but the fire front is still
+   closer to "ignition" than "a city burning".
 
-`node tools/check-text.mjs` → **15 frames, 54 boxes, 0 overflow, 0 overlaps** against a
-24 px safe area.
+## Next
 
-## Still weak — fix before the full render
-
-1. **Scene 3 destruction.** The rubble is still fairly uniform: every destroyed building
-   becomes a slab of similar footprint. It needs per-building variation in footprint,
-   collapse direction and standing walls, plus debris thrown outward rather than settled
-   in place. This is the weakest part of the film.
-2. **Scene 3 smoke.** Smoke columns are present but thin; the firestorm should read from
-   the first frame of the blast, not build slowly.
-3. **Scene 3 palette.** Under the blast the ground drifts warm/cream. It should hold
-   bone / ink / ember like Scenes 1–2.
-4. **Scene 2 timing.** At 2.8 s the cutaway and the readouts arrive fast. Fine for the
-   hologram language, but the four value chips are only readable for ~0.4 s each.
-5. **No sound at all** — score, voice and SFX are all still to do.
-6. Scene 3 runs ~7–8 s per frame under software rendering; the full 10 s render will take
-   roughly 5–8 minutes unless the per-object tilt-shift blur is batched.
-
-## Next step (step 2, after approval)
-
-Full 240-frame render, then sound: Openverse SFX bed (licence + creator in `CREDITS.md`),
-the Oppenheimer line as voice, and a score cut to the 120 BPM grid.
+Say go and step 3 is: fix 1–5 above, then render 240 frames at 24 fps, then
+build the sound bed to the locked picture. If you would rather I fix the weak
+beats first and hold the render, that is also fine — none of them block the
+edit.

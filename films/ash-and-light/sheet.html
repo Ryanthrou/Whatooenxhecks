@@ -3,83 +3,85 @@
 <head>
 <meta charset="utf-8">
 <title>ash and light — contact sheet</title>
-<style>
-  @font-face { font-family: 'SFProBold'; src: url('./fonts/SFPRODISPLAYBOLD.OTF'); }
-  @font-face { font-family: 'SFProMed'; src: url('./fonts/SFPRODISPLAYMEDIUM.OTF'); }
-  @font-face { font-family: 'SFProReg'; src: url('./fonts/SFPRODISPLAYREGULAR.OTF'); }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; width: 2400px; height: 1440px; background: #0C0E10; overflow: hidden; }
-  body { font-family: 'SFProReg', sans-serif; color: #E8E2D2; padding: 46px 44px; letter-spacing: -0.04em; }
-  .head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #2A3036; padding-bottom: 20px; margin-bottom: 26px; }
-  h1 { font-family: 'SFProBold'; font-size: 76px; margin: 0; line-height: 0.95; letter-spacing: -0.045em; }
-  .sub { font-family: 'SFProMed'; font-size: 20px; color: #7E9EA4; margin-top: 12px; }
-  .right { text-align: right; }
-  .sw { display: flex; gap: 10px; justify-content: flex-end; margin-bottom: 12px; }
-  .sw div { width: 62px; height: 34px; border: 1px solid rgba(232,226,210,0.25); }
-  .sw span { display: block; font-size: 11px; color: #7E9EA4; margin-top: 4px; text-align: center; }
-  .type { font-family: 'SFProMed'; font-size: 15px; color: #9BA6AC; }
-  .row { margin-bottom: 22px; }
-  .rowhead { display: flex; align-items: baseline; gap: 16px; margin-bottom: 10px; }
-  .idx { font-family: 'SFProBold'; font-size: 17px; color: #E2603C; }
-  .name { font-family: 'SFProMed'; font-size: 19px; }
-  .style { font-size: 15px; color: #7E9EA4; }
-  .frames { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
-  figure { margin: 0; }
-  figure img { width: 100%; height: 315px; object-fit: cover; display: block; border: 1px solid #2A3036; }
-  figcaption { display: flex; justify-content: space-between; font-size: 13px; color: #8D979D; margin-top: 7px; }
-  figcaption b { font-family: 'SFProMed'; color: #C9D3D8; font-weight: 400; }
-  .foot { display: flex; justify-content: space-between; font-size: 13px; color: #6D7A80; border-top: 1px solid #222A2F; padding-top: 12px; margin-top: 6px; }
-</style>
+<link rel="stylesheet" href="sheet.css">
 </head>
 <body>
-  <div class="head">
-    <div>
-      <h1>ASH AND LIGHT</h1>
-      <div class="sub">10 SECONDS · THREE STYLES · THE DISASTROUS CONSEQUENCES OF THE ATOMIC BOMB</div>
-    </div>
-    <div class="right">
-      <div class="sw" id="sw"></div>
-      <div class="type">SF PRO DISPLAY · TRACKING −4%</div>
-    </div>
-  </div>
-  <div id="rows"></div>
-  <div class="foot">
-    <span id="footL">CONTACT SHEET · ROUND 1 · STEP 1 OF 2 — AWAITING APPROVAL BEFORE THE FULL RENDER</span>
-    <span id="footR">TEXT CHECK · 15 FRAMES · 54 BOXES · 0 OVERFLOW · 0 OVERLAPS</span>
-  </div>
-<script>
-  const PAL = [['#E8E2D2','BONE'],['#111417','INK'],['#E2603C','EMBER'],['#7E9EA4','COOL'],['#080A0C','STAGE']];
-  document.getElementById('sw').innerHTML = PAL.map(([c,n]) => `<div style="background:${c}"><span>${n}</span></div>`).join('');
-  const rows = [
-    { i: '01', name: 'THE WORD', style: '1-BIT DITHER — OPPENHEIMER AND THE GITA VERSE', frames: [
-      { s: 'stills/sheet/w_0.45.jpg', t: '0.45', c: 'the lamp catches' },
-      { s: 'stills/sheet/w_1.40.jpg', t: '1.40', c: 'plate in the light' },
-      { s: 'stills/sheet/w_2.20.jpg', t: '2.20', c: 'the verse holds' },
-      { s: 'stills/sheet/w_4.30.jpg', t: '4.30', c: 'ink floods' },
-    ]},
-    { i: '02', name: 'THE MACHINE', style: 'SCI-FI HOLOGRAM — THE FAT MAN CASING, CUT TO ITS CORE', frames: [
-      { s: 'stills/sheet/m_5.60.jpg', t: '5.60', c: 'scan grows the casing' },
-      { s: 'stills/sheet/m_6.10.jpg', t: '6.10', c: 'cutaway opens' },
-      { s: 'stills/sheet/m_6.60.jpg', t: '6.60', c: 'values lock' },
-      { s: 'stills/sheet/m_7.00.jpg', t: '7.00', c: 'critical' },
-    ]},
-    { i: '03', name: 'THE TOWN', style: 'TILT-SHIFT MINIATURE — NAGASAKI, 11:02', frames: [
-      { s: 'stills/sheet/t_7.80.jpg', t: '7.80', c: 'morning, ×24' },
-      { s: 'stills/sheet/t_8.55.jpg', t: '8.55', c: 'the blast wave' },
-      { s: 'stills/sheet/t_9.10.jpg', t: '9.10', c: 'fires take' },
-      { s: 'stills/sheet/t_9.95.jpg', t: '9.95', c: 'aftermath' },
-    ]},
-  ];
-  document.getElementById('rows').innerHTML = rows.map(r => `
-    <div class="row">
-      <div class="rowhead"><span class="idx">${r.i}</span><span class="name">${r.name}</span><span class="style">${r.style}</span></div>
-      <div class="frames">${r.frames.map(f => `
-        <figure><img src="${f.s}"><figcaption><b>${f.t}s</b><span>${f.c}</span></figcaption></figure>`).join('')}</div>
-    </div>`).join('');
-  const imgs = [...document.images];
-  window.READY = Promise.all(imgs.map(i => i.complete ? 0 : new Promise(r => { i.onload = r; i.onerror = r; })));
-  window.buildSheet = () => {};
-  if (window.FOOT) document.getElementById('footR').textContent = window.FOOT;
+<canvas id="film" width="1920" height="1080"></canvas>
+<main id="sheet"></main>
+<script type="module">
+import { boot, render } from './src/main.js';
+
+const F = document.getElementById('film');
+const ROOT = document.getElementById('sheet');
+
+const FRAMES = [
+  [0.35, 'the match', 'cold open · ember only'],
+  [1.15, 'the ember lights his face', 'dither dots assemble · 3–4 px, 12 fps'],
+  [2.05, '“DEATH”', 'eyes fall into the brim shadow'],
+  [2.55, 'into the ember', 'MATCH CUT · the circle becomes the lens'],
+  [2.95, 'the dots become a city', 'seen from above, burning outward'],
+  [3.45, 'the fire front', 'MATCH CUT · the ring becomes the core'],
+  [3.80, 'the casing builds', 'hologram · depth, thick and thin line'],
+  [4.70, '32 lenses close inward', 'ripple · camera orbits 20°'],
+  [5.40, '6.2 KG', 'the one label in the film'],
+  [5.85, 'collapse to a point', 'MATCH CUT · black, all sound stops'],
+  [6.30, 'Nagasaki, morning', 'MATCH CUT · the point becomes the clock'],
+  [7.42, 'rack focus · 11:01', 'street soft, the clock sharp'],
+  [7.72, 'the flash', 'white · total silence'],
+  [8.15, 'their shadows remain', 'MATCH CUT · the people are gone'],
+  [8.62, 'the wave arrives', 'tiles peel · screens burst · dust rolls'],
+  [9.20, 'ash', 'steam, smoke, falling ash'],
+  [9.92, '“Nagasaki · 9 August 1945”', 'hold on the broken clock, 11:02'],
+];
+
+const tc = t => `00:${String(Math.floor(t)).padStart(2, '0')}:${(t % 1).toFixed(2).slice(2)}`;
+
+async function buildSheet() {
+  ROOT.innerHTML = '';
+  const head = document.createElement('header');
+  head.innerHTML = `
+    <div class="l"><h1>ASH AND LIGHT</h1>
+      <p>iteration 2 · 10 s · 16:9 · one circle, seven beats · three styles cut as one film</p></div>
+    <div class="r"><p>CONTACT SHEET · KEY FRAMES, EVERY MATCH CUT</p>
+      <p class="dim">1920 × 1080 · 24 fps · stills only — film not yet rendered</p></div>`;
+  ROOT.appendChild(head);
+
+  const grid = document.createElement('div');
+  grid.className = 'grid';
+  ROOT.appendChild(grid);
+
+  for (const [t, title, note] of FRAMES) {
+    render(t);
+    const url = F.toDataURL('image/jpeg', 0.92);
+    const fig = document.createElement('figure');
+    if (/MATCH CUT/.test(note)) fig.className = 'cut';
+    fig.innerHTML = `
+      <div class="frame"><img src="${url}" alt=""></div>
+      <figcaption>
+        <span class="tc">${tc(t)}</span>
+        <span class="ti">${title}</span>
+        <span class="note">${note}</span>
+      </figcaption>`;
+    grid.appendChild(fig);
+    await fig.querySelector('img').decode().catch(() => {});
+  }
+
+  const slate = document.createElement('div');
+  slate.className = 'slate';
+  slate.innerHTML = `
+    <dl>
+      <dt>PALETTE</dt><dd>bone · ink · slate · ember</dd>
+      <dt>TYPE</dt><dd>SF Pro Display · −4% tracking · 4% minimum</dd>
+      <dt>FINISH</dt><dd>35 mm grain · halation · 1–2 px gate weave</dd>
+      <dt>CIRCLE</dt><dd>ember → core → flash → clock, always centred</dd>
+      <dt>SOUND</dt><dd>not yet built — step 3</dd>
+    </dl>`;
+  grid.appendChild(slate);
+  return true;
+}
+
+window.buildSheet = buildSheet;
+window.READY = boot(F).then(() => buildSheet());
 </script>
 </body>
 </html>

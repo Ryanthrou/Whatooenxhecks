@@ -1,0 +1,12 @@
+# Apple's SF Pro is supplied locally for rendering only — never redistributed.
+*.OTF
+*.otf
+*.ttf
+
+# Working notes and transcripts stay local
+.openhands/
+conversation-*.md
+
+# Scratch renders
+films/*/stills/dbg*/
+node_modules/

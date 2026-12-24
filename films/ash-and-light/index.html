@@ -4,18 +4,17 @@
 <meta charset="utf-8">
 <title>ash and light</title>
 <style>
-  html, body { margin: 0; height: 100%; background: #080A0C; overflow: hidden; }
-  #film { display: block; width: 100vw; height: 100vh; object-fit: contain; }
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: auto; }
 </style>
 </head>
 <body>
-<canvas id="film" width="1920" height="1080"></canvas>
+<canvas id="c" width="1920" height="1080"></canvas>
 <script type="module">
-  import { start, render, DURATION, TEXTS } from './src/main.js';
-  window.DURATION = DURATION;
-  window.render = t => render(t);
-  window.TEXTS = t => TEXTS(t);
-  window.READY = start(document.getElementById('film')).then(() => true);
+  import { boot, render, TEXTS } from './src/main.js';
+  window.render = render;
+  window.TEXTS = TEXTS;
+  window.READY = boot(document.getElementById('c'));
 </script>
 </body>
 </html>

@@ -32,7 +32,7 @@ await page.evaluate(() => window.READY);
 
 const W = 1920, H = 1080, SAFE = 24;
 const report = await page.evaluate(({ W, H, SAFE }) => {
-  const out = { frames: 0, boxes: 0, overflow: [], overlap: [] };
+  const out = { frames: 0, boxes: 0, overflow: [], overlap: [], minH: 1e9, small: [] };
   const TIMES = [0.5, 1.2, 2.2, 3.4, 4.3, 5.0, 5.6, 6.2, 6.9, 7.3, 7.8, 8.4, 9.0, 9.6, 9.9];
   for (const t of TIMES) {
     const bs = window.TEXTS(t) || [];
@@ -40,6 +40,10 @@ const report = await page.evaluate(({ W, H, SAFE }) => {
     const list = bs.filter(b => b && b.w > 0);
     out.boxes += list.length;
     for (const b of list) {
+      if (b.h > 0) {
+        out.minH = Math.min(out.minH, b.h);
+        if (b.h < 1080 * 0.04 - 0.5) out.small.push({ t: +t.toFixed(2), id: b.id, h: Math.round(b.h) });
+      }
       if (b.x < SAFE || b.y < SAFE || b.x + b.w > W - SAFE || b.y + b.h > H - SAFE) {
         out.overflow.push({ t: +t.toFixed(1), id: b.id, x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.w), h: Math.round(b.h) });
       }
@@ -54,9 +58,9 @@ const report = await page.evaluate(({ W, H, SAFE }) => {
   return out;
 }, { W, H, SAFE });
 
-console.log(`frames ${report.frames} · boxes ${report.boxes} · overflow ${report.overflow.length} · overlaps ${report.overlap.length}`);
+console.log(`frames ${report.frames} · boxes ${report.boxes} · overflow ${report.overflow.length} · overlaps ${report.overlap.length} · min height ${report.minH.toFixed(1)}px (${(report.minH / 1080 * 100).toFixed(1)}%) · under 4% ${report.small.length}`);
 if (report.overflow.length) console.log('OVERFLOW', JSON.stringify(report.overflow.slice(0, 12), null, 1));
 if (report.overlap.length) console.log('OVERLAP', JSON.stringify(report.overlap.slice(0, 12), null, 1));
 await browser.close();
 srv.close();
-process.exit(report.overflow.length + report.overlap.length ? 1 : 0);
+process.exit(report.overflow.length + report.overlap.length + report.small.length ? 1 : 0);

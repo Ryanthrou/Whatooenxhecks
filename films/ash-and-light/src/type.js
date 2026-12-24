@@ -68,3 +68,42 @@ export function measureText(ctx, text, size, weight = 'reg', track = TRACK) {
   ctx.restore();
   return total - sp;
 }
+
+// Laid-out line of mixed-size words on one baseline, centred on x.
+// tokens: [{ s, size, weight }]
+export function layoutTokens(ctx, tokens, size) {
+  const gap = size * 0.30;
+  let total = 0;
+  const parts = tokens.map((tk, i) => {
+    const w = measureText(ctx, tk.s, tk.size, tk.weight || 'bold');
+    return { ...tk, w, x: 0 };
+  });
+  let cx = 0;
+  parts.forEach((p, i) => {
+    const g = i < parts.length - 1 ? Math.max(p.size, parts[i + 1].size) * 0.26 : 0;
+    p.x = cx;
+    cx += p.w + g;
+  });
+  total = cx;
+  return { parts, total };
+}
+
+export function drawTokens(ctx, tokens, x, y, size, opts = {}) {
+  const { parts, total } = layoutTokens(ctx, tokens, size);
+  const start = x - total / 2;
+  const boxes = [];
+  for (const p of parts) {
+    const px = start + p.x;
+    const a = p.alpha ?? 1;
+    if (a > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = a * (opts.alpha ?? 1);
+      drawText(ctx, p.s, px, y + (p.dy || 0), {
+        size: p.size, weight: p.weight || 'bold', color: opts.color || PAL.bone, track: opts.track,
+      });
+      ctx.restore();
+    }
+    boxes.push({ id: p.s, text: p.s, x: px, y: y - p.size * 0.74, w: p.w, h: p.size });
+  }
+  return { boxes, total, start };
+}

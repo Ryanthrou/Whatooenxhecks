@@ -1,0 +1,40 @@
+@font-face { font-family: SFProReg; src: url('./fonts/SFPRODISPLAYREGULAR.OTF'); }
+@font-face { font-family: SFProBold; src: url('./fonts/SFPRODISPLAYBOLD.OTF'); }
+@font-face { font-family: SFProMed; src: url('./fonts/SFPRODISPLAYMEDIUM.OTF'); }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #0A0B0C; }
+body {
+  width: 2376px;
+  font-family: SFProReg, "Helvetica Neue", Arial, sans-serif;
+  color: #EDE6D6;
+  -webkit-font-smoothing: antialiased;
+}
+#film { position: absolute; left: -4000px; top: 0; width: 192px; height: 108px; }
+
+main { padding: 52px 26px 60px; }
+
+header { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 22px; border-bottom: 1px solid rgba(237,230,214,0.16); }
+header h1 { font-family: SFProBold, sans-serif; font-size: 54px; letter-spacing: -0.02em; font-weight: 700; }
+header p { font-size: 24px; color: rgba(237,230,214,0.62); margin-top: 10px; letter-spacing: -0.01em; }
+header .r { text-align: right; }
+header .r p { font-size: 21px; letter-spacing: 0.04em; color: rgba(237,230,214,0.75); }
+header .r .dim { color: rgba(237,230,214,0.38); letter-spacing: 0; margin-top: 8px; }
+
+.grid { display: grid; grid-template-columns: repeat(3, 760px); gap: 26px; margin-top: 26px; }
+
+figure { position: relative; }
+.frame { width: 760px; height: 428px; overflow: hidden; border: 1px solid rgba(237,230,214,0.13); }
+.frame img { width: 100%; height: 100%; display: block; }
+figure.cut .frame { border-color: rgba(226,96,60,0.85); box-shadow: 0 0 0 1px rgba(226,96,60,0.35); }
+
+figcaption { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding-top: 13px; }
+.tc { font-family: SFProMed, sans-serif; font-size: 20px; color: rgba(237,230,214,0.7); letter-spacing: 0.02em; }
+.cut .tc { color: #E2603C; }
+.ti { grid-column: 1; font-family: SFProMed, sans-serif; font-size: 25px; letter-spacing: -0.01em; }
+.note { grid-column: 2; grid-row: 1 / span 2; align-self: end; font-size: 18px; color: rgba(237,230,214,0.42); text-align: right; }
+
+.slate { border: 1px solid rgba(237,230,214,0.13); padding: 26px 30px; }
+.slate dt { font-size: 15px; letter-spacing: 0.12em; color: rgba(237,230,214,0.38); margin-top: 22px; }
+.slate dt:first-child { margin-top: 0; }
+.slate dd { font-size: 21px; color: rgba(237,230,214,0.86); margin-top: 6px; letter-spacing: -0.01em; }
