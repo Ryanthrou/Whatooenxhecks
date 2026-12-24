@@ -41,3 +41,25 @@ Say go and step 3 is: fix 1–5 above, then render 240 frames at 24 fps, then
 build the sound bed to the locked picture. If you would rather I fix the weak
 beats first and hold the render, that is also fine — none of them block the
 edit.
+
+## Round 3 — what these stills are and are not
+
+The three stills exist to test one thing each: can the photograph survive being
+only halftoned, does a real shadow map carry the bicycle's shadow without the
+bicycle, and does a 3D casing read as a bomb rather than a pod.
+
+Honest state:
+
+1. **Face.** The halftone is clean and the shadow edge is right, but the
+   retouched wall on the left is still too empty and slightly too bright; it
+   needs real wall texture rather than a vertical-gradient fill. The cigarette
+   ember macro and the pull-back to his hand are not built.
+2. **Core.** The exploded view reads, but the lens blocks still look like cast
+   plaster cones rather than pressed explosive, and the core's light spill is
+   too warm. A section cut was tried four ways and read as a bowl each time.
+3. **Shadows.** The technique works — one light, one shadow map, invisible
+   bicycle still casting. But the figure is a mannequin, not a person, and the
+   bleach is too warm to separate "bleached" from "wood" at a glance.
+4. **Footage.** Ember, sparks, smoke, dust and the Trinity flash are not in the
+   film. Pexels is blocked here; Commons and Internet Archive are reachable. No
+   ffmpeg, so frames come out of the browser.

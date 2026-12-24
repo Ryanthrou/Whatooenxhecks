@@ -64,3 +64,57 @@ SF Pro Display (Regular, Medium, Bold, Semibold Italic, Light Italic) is
 supplied by the client in `fonts/` and is **not** redistributed in this
 repository — see `fonts/README.md`. The committed stills and contact sheet were
 rendered with the real files present.
+
+## Round 3 — technique change
+
+### Renderer
+
+| Library | Version | URL | Licence |
+| --- | --- | --- | --- |
+| three.js | 0.160.1 | <https://github.com/mrdoob/three.js> | MIT |
+
+Vendored at `vendor/three.module.js`. WebGL 2 runs through ANGLE/SwiftShader in
+the capture browser, so the 3D stills render headless with no GPU.
+
+### Stills pipeline
+
+- `stills.html?shot=face|core|shadows` — one page, three scenes.
+- `node tools/stills.mjs face core shadows` → `review/round3/*.jpg` at 1920×1080.
+- The face is still 2D (a halftone of the photograph); core and shadows are real
+  three.js scenes with shadow-mapped lighting.
+
+### Not yet acquired — footage
+
+The brief asks for real footage for the ember, sparks, smoke, dust and the
+Trinity flash. None of it is in the film yet, and none of it is in these three
+stills. Status of the sources from this machine:
+
+| Source | Status | Notes |
+| --- | --- | --- |
+| Pexels | HTTP 403 | blocked from this host, no API key |
+| Mixkit | HTTP 200 | reachable, free licence, no key needed |
+| Wikimedia Commons | HTTP 200 | public-domain Trinity and Hiroshima material |
+| Internet Archive | HTTP 200 | public-domain US government film |
+
+There is no ffmpeg on this machine, so frames must be pulled by decoding video
+in the browser (`<video>` → canvas). That works for WebM/VP9; H.264 from Mixkit
+may not decode in this Chromium build. Plan: Commons/Archive WebM first.
+
+Nothing from these sources is used until it is downloaded, and every file will
+be logged here with URL and licence before it enters a frame.
+
+### What the three stills actually are
+
+- **face.jpg** — the Westcott photograph, cropped, the hanging iron ring and its
+  shadow retouched out, halftoned at 4 px with no drawn additions. The hard
+  shadow is a single straight edge crossing the eyes. The face itself is not
+  repainted.
+- **core.jpg** — three.js. Grey metal casing, 32 tapered lens blocks on the
+  truncated-icosahedron faces, a core that is emissive white. Shown as an
+  exploded view rather than a section, because a section through a closed shell
+  read as a bowl at every angle tried.
+- **shadows.jpg** — three.js. One directional light high and camera left, 4096
+  shadow map. The bicycle mesh has `colorWrite` and `depthWrite` off, so it
+  occludes nothing and writes no colour, but still renders into the shadow map:
+  that is how its shadow survives with no bicycle. Wall bleached by raising the
+  key light until the lit surface clips; shadowed wall keeps its wood.

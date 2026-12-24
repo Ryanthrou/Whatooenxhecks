@@ -75,7 +75,14 @@ if (range) {
 
 const [{ chromium }, { port }] = await Promise.all([loadPlaywright(), serve(ROOT).then(srv => ({ port: srv.address().port, srv }))]);
 const [w, h] = size.split('x').map(Number);
-const browser = await chromium.launch({ args: ['--no-sandbox', '--font-render-hinting=none', '--force-color-profile=srgb'] });
+const exeCandidates = [process.env.CHROME_PATH, '/usr/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/google-chrome'];
+const exe = exeCandidates.find(p => p && fs.existsSync(p));
+const browser = await chromium.launch({
+  executablePath: exe,
+  args: ['--no-sandbox', '--font-render-hinting=none', '--force-color-profile=srgb',
+         '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
+         '--disable-lcd-text'],
+});
 const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
 const errors = [];
 page.on('pageerror', e => errors.push(e.message));
