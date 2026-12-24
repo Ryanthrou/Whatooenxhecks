@@ -1,0 +1,15 @@
+{
+  "name": "ash-and-light",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Ten-second film on the consequences of the atomic bomb, in three styles, made entirely in code.",
+  "scripts": {
+    "stills": "node tools/render.mjs --range 0:10:0.5",
+    "sheet": "node tools/render.mjs --sheet --page sheet.html --size 2400x1440",
+    "check": "node tools/check-text.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.63.0"
+  }
+}

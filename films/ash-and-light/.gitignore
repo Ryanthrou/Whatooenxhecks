@@ -1,0 +1,6 @@
+node_modules/
+# SF Pro Display is not redistributed (see fonts/README.md)
+fonts/*.otf
+fonts/*.OTF
+out/
+*.log

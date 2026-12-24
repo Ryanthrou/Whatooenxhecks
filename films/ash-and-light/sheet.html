@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ash and light — contact sheet</title>
+<link rel="stylesheet" href="sheet.css">
+</head>
+<body>
+<canvas id="film" width="1920" height="1080"></canvas>
+<main id="sheet"></main>
+<script type="module">
+import { boot, render } from './src/main.js';
+
+const F = document.getElementById('film');
+const ROOT = document.getElementById('sheet');
+
+const FRAMES = [
+  [0.35, 'the match', 'cold open · ember only'],
+  [1.15, 'the ember lights his face', 'dither dots assemble · 3–4 px, 12 fps'],
+  [2.05, '“DEATH”', 'eyes fall into the brim shadow'],
+  [2.55, 'into the ember', 'MATCH CUT · the circle becomes the lens'],
+  [2.95, 'the dots become a city', 'seen from above, burning outward'],
+  [3.45, 'the fire front', 'MATCH CUT · the ring becomes the core'],
+  [3.80, 'the casing builds', 'hologram · depth, thick and thin line'],
+  [4.70, '32 lenses close inward', 'ripple · camera orbits 20°'],
+  [5.40, '6.2 KG', 'the one label in the film'],
+  [5.85, 'collapse to a point', 'MATCH CUT · black, all sound stops'],
+  [6.30, 'Nagasaki, morning', 'MATCH CUT · the point becomes the clock'],
+  [7.42, 'rack focus · 11:01', 'street soft, the clock sharp'],
+  [7.72, 'the flash', 'white · total silence'],
+  [8.15, 'their shadows remain', 'MATCH CUT · the people are gone'],
+  [8.62, 'the wave arrives', 'tiles peel · screens burst · dust rolls'],
+  [9.20, 'ash', 'steam, smoke, falling ash'],
+  [9.92, '“Nagasaki · 9 August 1945”', 'hold on the broken clock, 11:02'],
+];
+
+const tc = t => `00:${String(Math.floor(t)).padStart(2, '0')}:${(t % 1).toFixed(2).slice(2)}`;
+
+async function buildSheet() {
+  ROOT.innerHTML = '';
+  const head = document.createElement('header');
+  head.innerHTML = `
+    <div class="l"><h1>ASH AND LIGHT</h1>
+      <p>iteration 2 · 10 s · 16:9 · one circle, seven beats · three styles cut as one film</p></div>
+    <div class="r"><p>CONTACT SHEET · KEY FRAMES, EVERY MATCH CUT</p>
+      <p class="dim">1920 × 1080 · 24 fps · stills only — film not yet rendered</p></div>`;
+  ROOT.appendChild(head);
+
+  const grid = document.createElement('div');
+  grid.className = 'grid';
+  ROOT.appendChild(grid);
+
+  for (const [t, title, note] of FRAMES) {
+    render(t);
+    const url = F.toDataURL('image/jpeg', 0.92);
+    const fig = document.createElement('figure');
+    if (/MATCH CUT/.test(note)) fig.className = 'cut';
+    fig.innerHTML = `
+      <div class="frame"><img src="${url}" alt=""></div>
+      <figcaption>
+        <span class="tc">${tc(t)}</span>
+        <span class="ti">${title}</span>
+        <span class="note">${note}</span>
+      </figcaption>`;
+    grid.appendChild(fig);
+    await fig.querySelector('img').decode().catch(() => {});
+  }
+
+  const slate = document.createElement('div');
+  slate.className = 'slate';
+  slate.innerHTML = `
+    <dl>
+      <dt>PALETTE</dt><dd>bone · ink · slate · ember</dd>
+      <dt>TYPE</dt><dd>SF Pro Display · −4% tracking · 4% minimum</dd>
+      <dt>FINISH</dt><dd>35 mm grain · halation · 1–2 px gate weave</dd>
+      <dt>CIRCLE</dt><dd>ember → core → flash → clock, always centred</dd>
+      <dt>SOUND</dt><dd>not yet built — step 3</dd>
+    </dl>`;
+  grid.appendChild(slate);
+  return true;
+}
+
+window.buildSheet = buildSheet;
+window.READY = boot(F).then(() => buildSheet());
+</script>
+</body>
+</html>

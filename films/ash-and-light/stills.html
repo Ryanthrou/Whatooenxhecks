@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>ash and light — stills</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body>
+<canvas id="gl" width="1920" height="1080"></canvas>
+<canvas id="out" width="1920" height="1080" style="display:none"></canvas>
+<script type="module">
+import { draw as drawFace, init as initFace } from './src/stills/face.js';
+
+const W = 1920, H = 1080;
+const gl = document.getElementById('gl');
+const out = document.getElementById('out');
+const octx = out.getContext('2d');
+const shot = new URLSearchParams(location.search).get('shot') || 'face';
+
+function grain(ctx, amount = 0.075) {
+  const n = document.createElement('canvas');
+  n.width = 512; n.height = 288;
+  const nc = n.getContext('2d');
+  const d = nc.createImageData(512, 288);
+  let s = 1337;
+  for (let i = 0; i < d.data.length; i += 4) {
+    s = (s * 1103515245 + 12345) & 0x7fffffff;
+    const v = (s >> 16) & 255;
+    d.data[i] = d.data[i + 1] = d.data[i + 2] = v;
+    d.data[i + 3] = 255;
+  }
+  nc.putImageData(d, 0, 0);
+  const p = ctx.createPattern(n, 'repeat');
+  ctx.save();
+  ctx.globalCompositeOperation = 'overlay';
+  ctx.globalAlpha = amount;
+  ctx.fillStyle = p;
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+}
+
+function tiltShift(ctx, src, focusTop = 0.30, focusBottom = 0.74, blurPx = 11) {
+  const b = document.createElement('canvas');
+  b.width = W; b.height = H;
+  const bc = b.getContext('2d');
+  bc.filter = `blur(${blurPx}px)`;
+  bc.drawImage(src, 0, 0, W, H);
+  bc.filter = 'none';
+  bc.globalCompositeOperation = 'destination-in';
+  const g = bc.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, 'rgba(0,0,0,1)');
+  g.addColorStop(Math.max(0.001, focusTop - 0.16), 'rgba(0,0,0,0)');
+  g.addColorStop(focusTop, 'rgba(0,0,0,0)');
+  g.addColorStop(focusBottom, 'rgba(0,0,0,0)');
+  g.addColorStop(Math.min(0.999, focusBottom + 0.16), 'rgba(0,0,0,1)');
+  g.addColorStop(1, 'rgba(0,0,0,1)');
+  bc.fillStyle = g;
+  bc.fillRect(0, 0, W, H);
+  ctx.drawImage(b, 0, 0);
+}
+
+async function run() {
+  if (shot === 'face') {
+    const img = new Image();
+    img.src = 'refs/oppenheimer-westcott-1946.jpg';
+    await img.decode();
+    initFace(img);
+    const c = gl.getContext('2d');
+    drawFace(c, W, H, { edge: 0.255, slope: 0.075, strength: 0.82 });
+    grain(c, 0.05);
+    return true;
+  }
+
+  if (shot === 'core') {
+    const { build } = await import('./src/stills/core3d.js');
+    const stage = build(gl, W, H);
+    await new Promise(r => setTimeout(r, 900));
+    stage.setSpin(0.42);
+    stage.render();
+    await new Promise(r => requestAnimationFrame(r));
+    stage.render();
+    octx.drawImage(gl, 0, 0);
+    grain(octx, 0.07);
+    gl.style.display = 'none';
+    out.style.display = 'block';
+    return true;
+  }
+
+  if (shot === 'shadows') {
+    const { build } = await import('./src/stills/shadows3d.js');
+    const stage = build(gl, W, H);
+    await new Promise(r => setTimeout(r, 1400));
+    stage.render();
+    await new Promise(r => requestAnimationFrame(r));
+    stage.render();
+    octx.drawImage(gl, 0, 0);
+    tiltShift(octx, gl, 0.30, 0.78, 10);
+    grain(octx, 0.08);
+    gl.style.display = 'none';
+    out.style.display = 'block';
+    return true;
+  }
+  throw new Error('unknown shot ' + shot);
+}
+
+window.READY = run();
+</script>
+</body>
+</html>
